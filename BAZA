@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Алиса Арт | Портфолио цифрового художника</title>
+    <!-- Google Fonts & простые иконки Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf9fc;
+            color: #1e1a2f;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        /* контейнер */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* header / навигация */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #c084fc, #6366f1);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2d2a3e;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #8b5cf6;
+        }
+
+        /* hero секция */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 60px 0 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text .badge {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #8b5cf6;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(145deg, #2d2a3e, #6c47ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #4a456b;
+            max-width: 500px;
+            margin-bottom: 32px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: #1e1a2f;
+            color: white;
+            border: 1px solid #1e1a2f;
+        }
+
+        .btn-primary:hover {
+            background: #8b5cf6;
+            border-color: #8b5cf6;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 1px solid #cbc9d9;
+            color: #2d2a3e;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            border-color: #8b5cf6;
+            color: #8b5cf6;
+            transform: translateY(-3px);
+        }
+
+        .hero-avatar {
+            flex: 0.8;
+            text-align: center;
+        }
+
+        .avatar-circle {
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(145deg, #e9e4ff, #d9d0ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+        }
+
+        .avatar-circle i {
+            font-size: 120px;
+            color: #5b3cc4;
+            filter: drop-shadow(2px 6px 12px rgba(0,0,0,0.1));
+        }
+
+        /* секция галереи */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #6b638c;
+            margin-bottom: 56px;
+            font-size: 1.1rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .art-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .art-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 28px 30px -15px rgba(99, 102, 241, 0.2);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 280px;
+            background: #ede9fe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #7c3aed;
+            transition: 0.2s;
+        }
+
+        .art-card:nth-child(1) .card-img { background: #fef3c7; color: #b45309; }
+        .art-card:nth-child(2) .card-img { background: #e0e7ff; color: #4338ca; }
+        .art-card:nth-child(3) .card-img { background: #ffe4e6; color: #be123c; }
+        .art-card:nth-child(4) .card-img { background: #d9f99d; color: #3f6212; }
+        .art-card:nth-child(5) .card-img { background: #cffafe; color: #0e7490; }
+        .art-card:nth-child(6) .card-img { background: #f1d6ff; color: #a21caf; }
+
+        .card-info {
+            padding: 20px 22px 26px;
+        }
+
+        .card-info h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-info p {
+            color: #5b5675;
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f2effc;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #6d28d9;
+        }
+
+        /* модальное окно для увеличения */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+        }
+        .modal-content {
+            max-width: 85vw;
+            max-height: 85vh;
+            background: #1e1a2f;
+            border-radius: 32px;
+            padding: 16px 20px 24px;
+            text-align: center;
+            cursor: default;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.4);
+        }
+        .modal-img {
+            font-size: 8rem;
+            background: white;
+            width: 100%;
+            min-width: 260px;
+            padding: 40px 20px;
+            border-radius: 24px;
+            background: #f1eefd;
+        }
+        .modal h3 {
+            color: white;
+            margin-top: 20px;
+            font-size: 1.8rem;
+        }
+        .modal p {
+            color: #cdc9f0;
+            margin-top: 8px;
+        }
+        .close-modal {
+            margin-top: 16px;
+            background: #8b5cf6;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* О художнике */
+        .about-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            align-items: center;
+            background: #f3f0fe;
+            border-radius: 48px;
+            padding: 48px 40px;
+        }
+        .about-text {
+            flex: 1.5;
+        }
+        .about-text h3 {
+            font-size: 1.9rem;
+            margin-bottom: 20px;
+        }
+        .about-text p {
+            margin-bottom: 20px;
+            color: #2c293f;
+            line-height: 1.5;
+        }
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 24px;
+        }
+        .social-links a {
+            color: #4a456b;
+            font-size: 1.6rem;
+            transition: 0.2s;
+        }
+        .social-links a:hover {
+            color: #8b5cf6;
+            transform: scale(1.05);
+        }
+        .about-icon {
+            flex: 1;
+            text-align: center;
+            font-size: 6rem;
+            color: #6d28d9;
+        }
+
+        /* контакты */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 40px;
+            padding: 36px 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.05);
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #e2dfed;
+            border-radius: 60px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: #fff;
+            transition: 0.2s;
+        }
+        .input-group textarea {
+            border-radius: 28px;
+            resize: vertical;
+        }
+        .input-group input:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139,92,246,0.2);
+        }
+        .submit-btn {
+            background: #1e1a2f;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+        }
+        .submit-btn:hover {
+            background: #8b5cf6;
+        }
+        footer {
+            background: #0f0c1c;
+            color: #b9b3e6;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 760px) {
+            .navbar {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .hero-text h1 {
+                font-size: 2.4rem;
+            }
+            .avatar-circle {
+                width: 200px;
+                height: 200px;
+            }
+            .avatar-circle i {
+                font-size: 80px;
+            }
+            .about-wrap {
+                flex-direction: column;
+                text-align: center;
+            }
+            .social-links {
+                justify-content: center;
+            }
+            .section {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- навигация -->
+    <div class="navbar">
+        <div class="logo">ALICE ART</div>
+        <ul class="nav-links">
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#about">Об авторе</a></li>
+            <li><a href="#contact">Связаться</a></li>
+        </ul>
+    </div>
+
+    <!-- hero -->
+    <div class="hero">
+        <div class="hero-text">
+            <span class="badge">✨ digital storyteller</span>
+            <h1>Цифровое искусство,<br> вдохновлённое магией</h1>
+            <p>Привет! Я Алиса — цифровой художник, создаю атмосферные иллюстрации, концепт-арт и персонажей. Добро пожаловать в моё портфолио.</p>
+            <div class="btn-group">
+                <a href="#gallery" class="btn btn-primary">Смотреть работы</a>
+                <a href="#contact" class="btn btn-outline">Написать мне</a>
+            </div>
+        </div>
+        <div class="hero-avatar">
+            <div class="avatar-circle">
+                <i class="fas fa-palette"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- секция галереи -->
+<div class="section" id="gallery">
+    <div class="container">
+        <div class="section-title">🎨 Мои работы</div>
+        <div class="section-sub">Коллекция цифровых иллюстраций, от скетчей до финальных рендеров</div>
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- карточки будут динамически добавлены через JS, но можно и вручную, я сделаю через генерацию, но с явным контентом -->
+        </div>
+    </div>
+</div>
+
+<!-- секция об авторе -->
+<div class="container" id="about">
+    <div class="about-wrap">
+        <div class="about-text">
+            <h3>🌸 Алиса Воронцова</h3>
+            <p>Цифровой художник с 5-летним опытом. Специализируюсь на фэнтези-иллюстрациях, дизайне персонажей и атмосферных пейзажах. Мои работы вдохновлены мифами, природой и сюрреализмом.</p>
+            <p>Работала с indie-студиями, издательствами и частными коллекционерами. Постоянно исследую новые техники в Procreate, Photoshop и Blender.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="ArtStation"><i class="fab fa-artstation"></i></a>
+                <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+        <div class="about-icon">
+            <i class="fas fa-dragon"></i>
+        </div>
+    </div>
+</div>
+
+<!-- контактная секция -->
+<div class="section" id="contact">
+    <div class="container">
+        <div class="section-title">💌 Связь со мной</div>
+        <div class="section-sub">Для сотрудничества, заказа работ или просто сказать привет — заполни форму!</div>
+        <div class="contact-form">
+            <form id="portfolioContactForm">
+                <div class="input-group">
+                    <input type="text" id="name" placeholder="Ваше имя" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="Электронная почта" required>
+                </div>
+                <div class="input-group">
+                    <textarea rows="3" id="message" placeholder="Расскажите о вашей идее или проекте..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Отправить →</button>
+                <p id="formFeedback" style="margin-top: 15px; font-size: 0.85rem; text-align: center;"></p>
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2025 Алиса Арт — цифровое портфолио. Все работы авторские.</p>
+        <p style="margin-top: 8px; font-size: 0.8rem;">✨ Создано с любовью к искусству ✨</p>
+    </div>
+</footer>
+
+<!-- модальное окно для увеличения -->
+<div id="artModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-img" id="modalIcon"></div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <button class="close-modal" id="closeModalBtn">Закрыть</button>
+    </div>
+</div>
+
+<script>
+    // Данные портфолио: работы цифрового художника
+    const artworks = [
+        { title: "Лунная стража", desc: "Цифровая живопись, персонаж-хранитель леса. Procreate, 2024", icon: "🌙", tag: "фэнтези" },
+        { title: "Эхо времён", desc: "Атмосферный пейзаж разрушенного храма, фотореалистичная стилизация.", icon: "🏛️", tag: "пейзаж" },
+        { title: "Кибер-сакура", desc: "Киберпанк-иллюстрация с элементами японской эстетики.", icon: "🌸", tag: "киберпанк" },
+        { title: "Сны глубоководья", desc: "Подводное царство, сюрреализм, персонаж-медуза.", icon: "🐙", tag: "сюрреализм" },
+        { title: "Рождение искры", desc: "Магическая сцена — заклинание огня, динамика цвета.", icon: "🔥", tag: "магия" },
+        { title: "Тихая гавань", desc: "Уютный городок, вдохновлённый средиземноморьем, вектор+акварель.", icon: "⛵", tag: "атмосфера" }
+    ];
+
+    // Генерируем карточки галереи
+    const galleryGrid = document.getElementById('galleryGrid');
+    function buildGallery() {
+        galleryGrid.innerHTML = '';
+        artworks.forEach((art, idx) => {
+            const card = document.createElement('div');
+            card.classList.add('art-card');
+            card.setAttribute('data-index', idx);
+            // внутренняя структура
+            card.innerHTML = `
+                <div class="card-img">
+                    <i class="fas fa-${getIconClass(art.icon)}" style="font-size: 4rem;"></i>
+                </div>
+                <div class="card-info">
+                    <h3>${art.title}</h3>
+                    <p>${art.desc.substring(0, 70)}${art.desc.length > 70 ? '...' : ''}</p>
+                    <span class="tag">${art.tag}</span>
+                </div>
+            `;
+            card.addEventListener('click', () => openModal(idx));
+            galleryGrid.appendChild(card);
+        });
+    }
+
+    // Вспомогательная функция для иконок font awesome (подбираем по эмодзи-подсказке)
+    function getIconClass(emoji) {
+        const map = {
+            "🌙": "moon",
+            "🏛️": "landmark",
+            "🌸": "flower",
+            "🐙": "fish",
+            "🔥": "fire",
+            "⛵": "ship"
+        };
+        if (map[emoji]) return map[emoji];
+        return "brush"; // дефолтная
+    }
+
+    // модальное окно
+    const modal = document.getElementById('artModal');
+    const modalIcon = document.getElementById('modalIcon');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    let currentArt = null;
+
+    function openModal(index) {
+        const art = artworks[index];
+        currentArt = art;
+        // кастомный контент в модалке - показываем увеличенную версию иконки/символа
+        modalIcon.innerHTML = `<div style="font-size: 8rem;">${art.icon}</div>`;
+        modalTitle.innerText = art.title;
+        modalDesc.innerText = art.desc;
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    // форма обратной связи (имитация отправки без бэкенда, просто для GitHub Pages)
+    const form = document.getElementById('portfolioContactForm');
+    const feedback = document.getElementById('formFeedback');
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+        if (!name || !email) {
+            feedback.style.color = "#e11d48";
+            feedback.innerText = "❌ Пожалуйста, укажите имя и email.";
+            return;
+        }
+        if (!email.includes('@')) {
+            feedback.style.color = "#e11d48";
+            feedback.innerText = "❌ Введите корректный email.";
+            return;
+        }
+        // Имитация отправки (для статического сайта)
+        feedback.style.color = "#2b9348";
+        feedback.innerHTML = "✨ Спасибо! Я свяжусь с вами в ближайшее время ✨";
+        form.reset();
+        setTimeout(() => {
+            feedback.innerText = "";
+        }, 4000);
+    });
+
+    // Инициализация галереи
+    buildGallery();
+
+    // Плавная навигация для ссылок
+    document.querySelectorAll('.nav-links a, .btn-primary, .btn-outline').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if (hash && hash.startsWith('#')) {
+                const targetId = hash.substring(1);
+                const targetElem = document.getElementById(targetId);
+                if (targetElem) {
+                    e.preventDefault();
+                    targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+
+    // добавим немного дополнительной интерактивной стилизации: при клике на hero-аватар — эффект
+    const avatarDiv = document.querySelector('.avatar-circle');
+    if(avatarDiv) {
+        avatarDiv.addEventListener('click', () => {
+            avatarDiv.style.transform = 'scale(0.98)';
+            setTimeout(() => { avatarDiv.style.transform = ''; }, 150);
+        });
+    }
+
+    // простой console greeting для художника
+    console.log("🎨 Портфолио цифрового художника загружено | alice portfolio");
+</script>
+</body>
+</html>
